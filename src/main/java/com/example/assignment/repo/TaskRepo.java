@@ -25,7 +25,9 @@ public class TaskRepo {
         return jdbcTemplate.update(sql,task.getTitle(),task.getDescription(),task.getPriority());
     }
 
-
+   /*
+        Responses to @GetMapping
+   */
 
     public List<task> getAllTasks(){
         String sql = "select * from tasks";
@@ -38,6 +40,10 @@ public class TaskRepo {
             return task;
         });
     }
+
+     /*
+        Responses to @GetMapping("/{id}")
+   */
 
     public List<task> getTaskByid(Integer id){
         String sql = "select * from tasks where id = ?";
@@ -52,16 +58,26 @@ public class TaskRepo {
         },id);
     }
 
+
+    /*
+        Responses to  @PutMapping("/{id}/complete")
+   */
     public int taskCompleteByid(Integer id){
         String sql = "Update tasks set completed = true where id = ?";
         return jdbcTemplate.update(sql,id);
     }
 
+    /*
+        Responses to   @DeleteMapping("/{id}/Delete")
+   */
     public int deletetask(Integer id){
         String sql = "delete from tasks where id = ?";
         return jdbcTemplate.update(sql,id);
     }
 
+      /*
+        Responses to   @GetMapping("/highest_priority")
+   */
     public List<task>highest_prior(){
         String sql = "select * from tasks order by priority desc";
         return jdbcTemplate.query(sql,(rs, rowNum) -> {
@@ -75,6 +91,10 @@ public class TaskRepo {
         });
 
     }
+
+     /*
+        Responses to   @GetMapping("/stats")
+   */
 
     public stats getStats(){
         String sql_1 = "select count(*) from tasks where completed = false";

@@ -74,6 +74,7 @@ public class taskService {
     }
 
     public stats getStats(){
+
         return taskRepo.getStats();
     }
 }
